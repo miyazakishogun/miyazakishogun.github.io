@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="GENERATOR" content="JustSystems Homepage Builder Version 22.0.5.0 for Windows">
+<link rel="stylesheet" href="prism.css" />
+<script src="prism.js"></script>
+<title>第2章</title>
+</head>
+<body>
+<p>第2章</p>
+<hr>
+<p>cgprogram2-1.py <a href="panda3dcode/02-01version/cgprogram2-1.py">ソースコードダウンロード</a></p>
+<pre>
+<code class="language-python">
+import panda3d
+print(panda3d.__version__)
+</code>
+</pre>
+<hr>
+<p>画像</p>
+<p>cgprogram2-2.py <a href="panda3dcode/02-02window/cgprogram2-2.py">ソースコードダウンロード</a></p>
+<pre>
+<code class="language-python">
+# ライブラリのインポート
+from direct.showbase.ShowBase import ShowBase
+
+# メインクラス
+class CGProgram(ShowBase):#1
+  # コンストラクタ（初期設定）
+  def __init__(self):#2
+    # 初期化（スーパークラスのコンストラクタの呼び出し）
+    ShowBase.__init__(self)#3
+
+    # Escキーを押すと終了
+    self.exitFunc=self.exit#4
+    self.accept('escape',self.userExit)#5
+
+  # 終了処理
+  def exit(self):#6
+    # 実行中のタスク削除とウィンドウの破棄
+    self.taskMgr.remove(self.taskMgr.getAllTasks())#7
+    self.destroy()#8
+
+# メインクラスの内容を実行
+app=CGProgram()#9
+app.run()#10
+</code>
+</pre>
+<p>動画</p>
+<hr>
+<p>画像</p>
+<p>cgprogram2-3.py <a href="panda3dcode/02-03model/cgprogram2-3.py">ソースコードダウンロード</a></p>
+<pre>
+<code class="language-python">
+from direct.showbase.ShowBase import ShowBase # ライブラリのインポート
+
+class CGProgram(ShowBase): # メインクラス
+  def __init__(self): # コンストラクタ（初期設定）
+    ShowBase.__init__(self) # 初期化
+
+    self.exitFunc=self.exit # Escキーを押すと終了
+    self.accept('escape',self.userExit)
+
+    # 物体の読み込み
+    object=self.loader.loadModel('Hutyakiti_hatON_lowVer.fbx',noCache=True)#1
+    object.setTransparency(True)#2
+    object.reparentTo(self.render)#3
+
+  def exit(self): # 終了処理
+    self.taskMgr.remove(self.taskMgr.getAllTasks())
+    self.destroy()
+
+app=CGProgram() # メインクラスの内容を実行
+app.run()
+</code>
+</pre>
+<p>アセットファイル<br>
+<a href="chapter99.html">すべてのアセットファイルのダウンロードページ</a></p>
+<p>動画</p>
+<hr>
+<p>画像</p>
+<p>cgprogram2-4.py <a href="panda3dcode/02-04trex/cgprogram2-4.py">ソースコードダウンロード</a></p>
+<pre>
+<code class="language-python">
+from direct.showbase.ShowBase import ShowBase # ライブラリのインポート
+from direct.actor.Actor import Actor
+
+class CGProgram(ShowBase): # メインクラス
+  def __init__(self): # コンストラクタ（初期設定）
+    ShowBase.__init__(self) # 初期化
+
+    self.exitFunc=self.exit # Escキーを押すと終了
+    self.accept('escape',self.userExit)
+    
+    # 物体の読み込み
+    self.trex=Actor('trex/trex.egg',{
+      'run':'trex/trex-run.egg'
+    })#1
+    self.trex.reparentTo(self.render)
+
+    # アニメーションの実行
+    self.trex.loop('run')#2
+
+  def exit(self): # 終了処理
+    self.taskMgr.remove(self.taskMgr.getAllTasks())
+    self.destroy()
+
+app=CGProgram() # メインクラスの内容を実行
+app.run()
+</code>
+</pre>
+<p>アセットファイル<br>
+<a href="chapter99.html">すべてのアセットファイルのダウンロードページ</a></p>
+<p>動画</p>
+<hr>
+<p>画像</p>
+<p>実行可能ファイルダウンロード<br>
+Windows<br>
+macOS<br>
+Linux</p>
+<p>操作方法</p>
+<p>cgprogram2-5.py <a href="panda3dcode/02-05axis/cgprogram2-5.py">ソースコードダウンロード</a></p>
+<pre>
+<code class="language-python">
+from direct.showbase.ShowBase import ShowBase # ライブラリのインポート
+from panda3d.core import DirectionalLight,AmbientLight
+
+class CGProgram(ShowBase): # メインクラス
+  def __init__(self): # コンストラクタ（初期設定）
+    ShowBase.__init__(self) # 初期化
+
+    self.exitFunc=self.exit # Escキーを押すと終了
+    self.accept('escape',self.userExit)
+
+    # アンビエント光源の設定
+    light1=AmbientLight('light1')#1
+    light1.setColor((0.2,0.2,0.2,1))#2
+    light1=self.render.attachNewNode(light1)#3
+    self.render.setLight(light1)#4
+
+    # 平行光源の設定
+    light2=DirectionalLight('light2')#5
+    light2.setColor((0.8,0.8,0.8,1))#2
+    light2=self.render.attachNewNode(light2)#3
+    light2.setHpr(30,-60,0)#6
+    self.render.setLight(light2)#4
+    
+    # 物体の読み込み
+    object=self.loader.loadModel('object/axis.obj',noCache=True)
+    object.reparentTo(self.render)
+
+  def exit(self): # 終了処理
+    self.taskMgr.remove(self.taskMgr.getAllTasks())
+    self.destroy()
+
+app=CGProgram() # メインクラスの内容を実行
+app.run()
+</code>
+</pre>
+<p>アセットファイル<br>
+<a href="chapter99.html">すべてのアセットファイルのダウンロードページ</a><br>
+<a href="panda3dcode/00assets/object/axis.obj">axis.objのみダウンロード</a><br>
+<a href="panda3dcode/00assets/object/axis.mtl">axis.mtlのみダウンロード</a></p>
+<p>動画</p>
+<hr>
+<p>cgprogram2-5.py <a href="panda3dcode/02-05axis/cgprogram2-5.py">ソースコードダウンロード</a></p>
+<p>requirements.txt <a href="panda3dcode/02-C2exec/requirements.txt">ソースコードダウンロード</a></p>
+<pre><code class="language-python">panda3d~=1.10.16</code></pre>
+<p>setup.py <a href="panda3dcode/02-C2exec/setup.py">ソースコードダウンロード</a></p>
+<pre>
+<code class="language-python">
+from setuptools import setup # ライブラリのインポート
+
+# ファイルとライブラリの設定
+setup(
+  name='cgprogram',#1 プロジェクトの識別名
+  options={
+    'build_apps':{
+      'gui_apps':{
+        'cgprogram':'cgprogram2-5.py',#2 生成するアプリの指定
+      },
+      'log_filename':'output.log',
+      'log_append':False,
+      'include_patterns':[
+        'object/*.obj',
+        'object/*.mtl',
+      ],
+      'plugins':[
+        'pandagl',
+        'p3openal_audio',
+        'p3assimp',
+      ],
+    }
+  }
+)
+</code>
+</pre>
+<p><a href="chapter99.html">アセットファイルのダウンロードページ</a></p>
+<hr>
+<p><a href="index.html">サポートページにもどる</a></p>
+</body>
+</html>
